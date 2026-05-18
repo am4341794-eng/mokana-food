@@ -3,416 +3,124 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- SEO الأساسي -->
-    <meta name="description" content="موكانا - مطعم وكافيه يقدم أشهى المأكولات والمشروبات في أجواء راقية.">
-    <meta name="keywords" content="مطعم, كافيه, موكانا, قهوة, حلويات, عشاء, غداء, Mokana">
-    
     <title>موكانا | Mokana Restaurant & Cafe</title>
-
-    <!-- خطوط جوجل (Cairo) -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="موكانا - تجربة طعام فاخرة وكافيه متكامل">
     
+    <!-- خطوط جوجل (Cairo) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
     <!-- أيقونات FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        /* ================= المتغيرات والألوان ================= */
+        /* ================= الإعدادات العامة والألوان (متغيرات الوضع الليلي الافتراضي) ================= */
         :root {
-            --primary-color: #D4AF37; /* ذهبي */
+            --primary: #D4AF37; /* ذهبي */
             --primary-hover: #b5952f;
-            --bg-dark: #121212; /* أسود غامق للخلفية */
-            --bg-light-dark: #1e1e1e; /* أسود أفتح للأقسام */
+            --bg-main: #0a0a0a;
+            --bg-card: #151515;
+            --bg-header: rgba(10, 10, 10, 0.98);
             --text-light: #f5f5f5;
-            --text-muted: #aaaaaa;
+            --text-gray: #999;
+            --border-color: #222;
             --transition: all 0.3s ease;
         }
 
-        /* ================= الإعدادات العامة ================= */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Cairo', sans-serif;
+        /* متغيرات الوضع النهاري (Light Mode) */
+        body.light-mode {
+            --bg-main: #f5f5f5;
+            --bg-card: #ffffff;
+            --bg-header: rgba(255, 255, 255, 0.98);
+            --text-light: #111111;
+            --text-gray: #555555;
+            --border-color: #dddddd;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-main); color: var(--text-light); line-height: 1.6; transition: var(--transition); }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
 
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        a {
-            text-decoration: none;
-            color: var(--text-light);
-            transition: var(--transition);
-        }
-
-        ul {
-            list-style: none;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            color: var(--primary-color);
-            margin-bottom: 3rem;
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 3px;
-            background-color: var(--primary-color);
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 4rem 20px;
-        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 4rem 20px; }
+        .section-title { text-align: center; font-size: 2.5rem; color: var(--primary); margin-bottom: 3rem; position: relative; }
+        .section-title::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 60px; height: 3px; background-color: var(--primary); }
 
         /* ================= الهيدر والقائمة ================= */
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background-color: rgba(18, 18, 18, 0.95);
-            padding: 15px 50px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-            transition: var(--transition);
-        }
-
-        .logo {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            letter-spacing: 2px;
-        }
-
-        nav ul {
-            display: flex;
-            gap: 20px;
-        }
-
-        nav ul li a:hover {
-            color: var(--primary-color);
-        }
-
-        .menu-toggle {
-            display: none;
-            font-size: 1.8rem;
-            cursor: pointer;
-            color: var(--primary-color);
-        }
-
-        /* ================= القسم الرئيسي (Hero) ================= */
-        #home {
-            height: 100vh;
-            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.pexels.com/photos/1126728/pexels-photo-1126728.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 0 20px;
-        }
-
-        .hero-content h1 {
-            font-size: 4rem;
-            color: var(--primary-color);
-            margin-bottom: 20px;
-            animation: fadeInDown 1s ease;
-        }
-
-        .hero-content p {
-            font-size: 1.5rem;
-            margin-bottom: 30px;
-            animation: fadeInUp 1s ease;
-        }
-
-        .btn {
-            padding: 12px 30px;
-            background-color: var(--primary-color);
-            color: var(--bg-dark);
-            font-weight: 700;
-            border: 2px solid var(--primary-color);
-            border-radius: 5px;
-            cursor: pointer;
-            transition: var(--transition);
-            display: inline-block;
-            animation: fadeIn 1.5s ease;
-        }
-
-        .btn:hover {
-            background-color: transparent;
-            color: var(--primary-color);
-        }
-
-        /* ================= من نحن ================= */
-        #about {
-            background-color: var(--bg-light-dark);
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            align-items: center;
-        }
-
-        .about-text p {
-            margin-bottom: 20px;
-            font-size: 1.1rem;
-            color: var(--text-muted);
-        }
-
-        .about-image img {
-            width: 100%;
-            border-radius: 10px;
-            border: 3px solid var(--primary-color);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
-        }
-
-        /* ================= قائمة الطعام ================= */
-        .menu-tabs {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 40px;
-            flex-wrap: wrap;
-        }
-
-        .tab-btn {
-            background: transparent;
-            border: 2px solid var(--primary-color);
-            color: var(--text-light);
-            padding: 10px 25px;
-            font-size: 1.1rem;
-            cursor: pointer;
-            border-radius: 30px;
-            transition: var(--transition);
-            font-family: 'Cairo', sans-serif;
-        }
-
-        .tab-btn.active, .tab-btn:hover {
-            background-color: var(--primary-color);
-            color: var(--bg-dark);
-        }
-
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .menu-item {
-            background-color: var(--bg-light-dark);
-            padding: 20px;
-            border-radius: 10px;
-            text-align: center;
-            border: 1px solid #333;
-            transition: transform 0.3s ease;
-            display: none; /* مخفي افتراضياً، يتم إظهاره بـ JS */
-        }
+        header { position: fixed; top: 0; width: 100%; background-color: var(--bg-header); padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; box-shadow: 0 2px 15px rgba(0,0,0,0.1); transition: var(--transition); }
+        .logo { font-size: 2rem; font-weight: 900; color: var(--primary); }
         
-        .menu-item.show {
-            display: block;
-            animation: fadeIn 0.5s ease;
-        }
+        .header-actions { display: flex; align-items: center; gap: 20px; }
+        nav ul { display: flex; gap: 25px; }
+        nav ul li a { font-weight: 600; transition: var(--transition); }
+        nav ul li a:hover { color: var(--primary); }
+        
+        .theme-toggle { cursor: pointer; font-size: 1.5rem; color: var(--text-light); transition: var(--transition); }
+        .theme-toggle:hover { color: var(--primary); }
+        
+        .menu-toggle { display: none; font-size: 1.8rem; cursor: pointer; color: var(--primary); }
 
-        .menu-item:hover {
-            transform: translateY(-10px);
-            border-color: var(--primary-color);
-        }
+        /* ================= الرئيسية ================= */
+        #home { height: 100vh; background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.pexels.com/photos/1126728/pexels-photo-1126728.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover; display: flex; justify-content: center; align-items: center; text-align: center; color: #fff; }
+        .hero-content h1 { font-size: 4.5rem; color: var(--primary); margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .hero-content p { font-size: 1.5rem; margin-bottom: 30px; }
+        .btn { padding: 12px 35px; background-color: var(--primary); color: #000; font-weight: 700; border: 2px solid var(--primary); border-radius: 5px; cursor: pointer; transition: var(--transition); font-size: 1.1rem; display: inline-block; }
+        .btn:hover { background-color: transparent; color: var(--primary); }
 
-        .menu-item img {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-bottom: 15px;
-            border: 2px solid var(--primary-color);
-        }
+        /* ================= القائمة التفاعلية (المنيو) ================= */
+        .filters { display: flex; justify-content: center; gap: 15px; margin-bottom: 40px; flex-wrap: wrap; }
+        .filter-btn { background: transparent; border: 1px solid var(--primary); color: var(--text-light); padding: 8px 25px; border-radius: 30px; cursor: pointer; transition: var(--transition); font-weight: 600; font-size: 1.1rem; }
+        .filter-btn.active, .filter-btn:hover { background: var(--primary); color: #000; }
 
-        .menu-item h3 {
-            color: var(--primary-color);
-            margin-bottom: 10px;
-        }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .menu-card { background-color: var(--bg-card); border-radius: 12px; overflow: hidden; cursor: pointer; transition: var(--transition); border: 1px solid var(--border-color); display: flex; flex-direction: column; }
+        .menu-card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .card-img { width: 100%; height: 200px; object-fit: cover; }
+        .card-body { padding: 20px; text-align: center; }
+        .card-title { color: var(--primary); font-size: 1.3rem; margin-bottom: 10px; }
+        .card-price { font-size: 1.2rem; font-weight: bold; margin-top: 10px; color: var(--text-light); }
+        
+        /* ================= النافذة المنبثقة (Modal) ================= */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.85); z-index: 2000; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(5px); }
+        .modal-content { background-color: var(--bg-card); width: 100%; max-width: 800px; border-radius: 15px; display: flex; overflow: hidden; position: relative; border: 1px solid var(--primary); animation: modalOpen 0.4s ease; }
+        @keyframes modalOpen { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        
+        .close-btn { position: absolute; top: 15px; left: 20px; font-size: 2rem; color: var(--text-light); cursor: pointer; z-index: 10; transition: var(--transition); background: rgba(0,0,0,0.5); width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; border-radius: 50%; }
+        .close-btn:hover { color: var(--primary); transform: rotate(90deg); background: rgba(0,0,0,0.8); }
+        
+        .modal-image { flex: 1; min-height: 300px; }
+        .modal-image img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .modal-details { flex: 1; padding: 40px 30px; display: flex; flex-direction: column; justify-content: center; }
+        .modal-details h2 { color: var(--primary); font-size: 2rem; margin-bottom: 15px; }
+        .modal-details p { color: var(--text-gray); margin-bottom: 20px; font-size: 1.1rem; }
+        .modal-details .price { font-size: 1.8rem; font-weight: bold; color: var(--text-light); margin-bottom: 30px; }
+        .modal-details .btn-whatsapp { text-align: center; width: 100%; background-color: #25d366; border: 2px solid #25d366; color: #fff; padding: 12px; border-radius: 5px; font-weight: bold; font-size: 1.1rem; transition: var(--transition); display: block; }
+        .modal-details .btn-whatsapp:hover { background-color: transparent; color: #25d366; }
 
-        .menu-item .price {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: #fff;
-            margin-top: 10px;
-        }
-
-        /* ================= معرض الصور ================= */
-        #gallery {
-            background-color: var(--bg-light-dark);
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 15px;
-        }
-
-        .gallery-item {
-            overflow: hidden;
-            border-radius: 10px;
-            height: 250px;
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.1);
-        }
-
-        /* ================= تواصل معنا ================= */
-        .contact-wrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            max-width: 600px;
-            margin: 0 auto;
-            background-color: var(--bg-light-dark);
-            padding: 40px;
-            border-radius: 10px;
-            border-top: 4px solid var(--primary-color);
-        }
-
-        .contact-wrapper form {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .contact-wrapper input, .contact-wrapper textarea {
-            width: 100%;
-            padding: 15px;
-            background-color: var(--bg-dark);
-            border: 1px solid #333;
-            color: var(--text-light);
-            border-radius: 5px;
-            font-family: 'Cairo', sans-serif;
-            outline: none;
-        }
-
-        .contact-wrapper input:focus, .contact-wrapper textarea:focus {
-            border-color: var(--primary-color);
-        }
-
-        /* ================= الفوتر ================= */
-        footer {
-            background-color: #0a0a0a;
-            text-align: center;
-            padding: 20px;
-            border-top: 1px solid #333;
-        }
-
-        footer p {
-            color: var(--text-muted);
-        }
-
-        footer .gold {
-            color: var(--primary-color);
-        }
-
-        /* ================= زر الواتساب العائم ================= */
-        .whatsapp-float {
-            position: fixed;
-            width: 60px;
-            height: 60px;
-            bottom: 40px;
-            right: 40px;
-            background-color: #25d366;
-            color: #FFF;
-            border-radius: 50px;
-            text-align: center;
-            font-size: 30px;
-            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
-            z-index: 100;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: var(--transition);
-        }
-
-        .whatsapp-float:hover {
-            background-color: #128C7E;
-            transform: scale(1.1);
-            color: #fff;
-        }
-
-        /* ================= تأثيرات الحركة (Animations) ================= */
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-50px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(50px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        /* ================= التجاوب مع الشاشات (Responsive) ================= */
+        /* ================= التجاوب المحسن للموبايل (Mobile Responsive) ================= */
         @media (max-width: 768px) {
-            header {
-                padding: 15px 20px;
-            }
-            .menu-toggle {
-                display: block;
-            }
-            nav ul {
-                position: absolute;
-                top: 70px;
-                right: -100%;
-                flex-direction: column;
-                background-color: var(--bg-light-dark);
-                width: 100%;
-                text-align: center;
-                transition: var(--transition);
-                border-bottom: 2px solid var(--primary-color);
-            }
-            nav ul.active {
-                right: 0;
-            }
-            nav ul li {
-                padding: 15px 0;
-            }
-            .hero-content h1 {
-                font-size: 2.5rem;
-            }
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-            .whatsapp-float {
-                bottom: 20px;
-                right: 20px;
-            }
+            header { padding: 15px 20px; }
+            .menu-toggle { display: block; font-size: 2rem; }
+            .header-actions { gap: 15px; }
+            
+            nav ul { position: absolute; top: 68px; right: -100%; flex-direction: column; background-color: var(--bg-header); width: 100%; text-align: center; border-bottom: 3px solid var(--primary); transition: 0.4s ease-in-out; backdrop-filter: blur(10px); box-shadow: 0 10px 15px rgba(0,0,0,0.2); }
+            nav ul.active { right: 0; }
+            nav ul li { padding: 20px 0; border-bottom: 1px solid var(--border-color); }
+            nav ul li:last-child { border-bottom: none; }
+            nav ul li a { font-size: 1.2rem; display: block; }
+            
+            .hero-content h1 { font-size: 2.8rem; }
+            .hero-content p { font-size: 1.2rem; }
+            
+            .filter-btn { padding: 10px 20px; font-size: 1rem; width: 45%; margin-bottom: 5px; }
+            .filters { gap: 10px; }
+
+            .modal-content { flex-direction: column; max-height: 90vh; overflow-y: auto; }
+            .modal-image { min-height: 200px; }
+            .modal-details { padding: 20px; }
+            .modal-details h2 { font-size: 1.6rem; }
+            .modal-details .price { font-size: 1.5rem; }
+            .modal-details .btn-whatsapp { padding: 15px; font-size: 1.2rem; }
         }
     </style>
 </head>
@@ -421,16 +129,20 @@
     <!-- الهيدر -->
     <header>
         <div class="logo">موكانا</div>
-        <div class="menu-toggle" id="mobile-menu">
-            <i class="fas fa-bars"></i>
+        <div class="header-actions">
+            <!-- زر الوضع الليلي/النهاري -->
+            <div class="theme-toggle" id="theme-toggle" title="تغيير المظهر">
+                <i class="fas fa-sun"></i>
+            </div>
+            <!-- زر القائمة للموبايل -->
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
         </div>
         <nav>
             <ul id="nav-links">
                 <li><a href="#home">الرئيسية</a></li>
-                <li><a href="#about">من نحن</a></li>
-                <li><a href="#menu">قائمة الطعام</a></li>
-                <li><a href="#gallery">معرض الصور</a></li>
-                <li><a href="#contact">تواصل معنا</a></li>
+                <li><a href="#menu-section">قائمة الطعام</a></li>
             </ul>
         </nav>
     </header>
@@ -438,191 +150,284 @@
     <!-- الرئيسية -->
     <section id="home">
         <div class="hero-content">
-            <h1>مرحباً بكم في موكانا</h1>
-            <p>حيث تلتقي الفخامة بالمذاق الأصيل</p>
-            <a href="#menu" class="btn">تصفح المنيو</a>
+            <h1>قائمة موكانا</h1>
+            <p>100 صنف من أشهى المأكولات والمشروبات بانتظارك</p>
+            <a href="#menu-section" class="btn">استعرض المنيو</a>
         </div>
     </section>
 
-    <!-- من نحن -->
-    <section id="about" class="container">
-        <h2 class="section-title">من نحن</h2>
-        <div class="about-grid">
-            <div class="about-text">
-                <p>موكانا ليس مجرد مطعم وكافيه، بل هو تجربة استثنائية صُممت خصيصاً لعشاق التميز. نقدم تشكيلة واسعة من الأطباق العالمية والمحلية المحضرة بأجود المكونات.</p>
-                <p>نسعى دائماً لتوفير أجواء راقية ودافئة تناسب اجتماعات الأعمال، اللقاءات العائلية، واللحظات الهادئة مع فنجان من القهوة المختصة.</p>
-                <a href="#contact" class="btn">احجز طاولتك الآن</a>
-            </div>
-            <div class="about-image">
-                <img src="https://images.pexels.com/photos/262047/pexels-photo-262047.jpeg?auto=compress&cs=tinysrgb&w=800" alt="جلسات موكانا">
-            </div>
-        </div>
-    </section>
-
-    <!-- قائمة الطعام (Menu) -->
-    <section id="menu" class="container">
-        <h2 class="section-title">قائمة الطعام</h2>
+    <!-- قسم المنيو التفاعلي -->
+    <section id="menu-section" class="container">
+        <h2 class="section-title">قائمة الطعام الشاملة</h2>
         
-        <div class="menu-tabs">
-            <button class="tab-btn active" onclick="filterMenu('all')">الكل</button>
-            <button class="tab-btn" onclick="filterMenu('food')">المأكولات</button>
-            <button class="tab-btn" onclick="filterMenu('drinks')">المشروبات</button>
-            <button class="tab-btn" onclick="filterMenu('sweets')">الحلويات</button>
+        <!-- أزرار الفلترة -->
+        <div class="filters" id="filters">
+            <button class="filter-btn active" data-filter="all">الكل</button>
+            <button class="filter-btn" data-filter="food">المأكولات</button>
+            <button class="filter-btn" data-filter="drinks">المشروبات</button>
+            <button class="filter-btn" data-filter="sweets">الحلويات</button>
         </div>
 
-        <div class="menu-grid">
-            <!-- صنف أكل -->
-            <div class="menu-item food show">
-                <img src="https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=300" alt="برجر">
-                <h3>برجر لحم فاخر</h3>
-                <p class="text-muted">لحم أنجوس مع جبن الشيدر وصوص موكانا الخاص</p>
-                <div class="price">45 ريال</div>
-            </div>
-            <!-- صنف أكل -->
-            <div class="menu-item food show">
-                <img src="https://images.pexels.com/photos/1146760/pexels-photo-1146760.jpeg?auto=compress&cs=tinysrgb&w=300" alt="بيتزا">
-                <h3>بيتزا ترافل</h3>
-                <p class="text-muted">مخبوزة على الحطب مع زيت الكمأة والفطر</p>
-                <div class="price">55 ريال</div>
-            </div>
-            <!-- صنف مشروبات -->
-            <div class="menu-item drinks show">
-                <img src="https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=300" alt="قهوة">
-                <h3>لاتيه إسباني</h3>
-                <p class="text-muted">مزيج من قهوة الإسبريسو والحليب المحلى</p>
-                <div class="price">22 ريال</div>
-            </div>
-             <!-- صنف مشروبات -->
-             <div class="menu-item drinks show">
-                <img src="https://images.pexels.com/photos/158053/fresh-orange-juice-squeezed-refreshing-citrus-158053.jpeg?auto=compress&cs=tinysrgb&w=300" alt="عصير">
-                <h3>عصير برتقال طازج</h3>
-                <p class="text-muted">عصير برتقال طبيعي 100% بدون إضافات</p>
-                <div class="price">18 ريال</div>
-            </div>
-            <!-- صنف حلويات -->
-            <div class="menu-item sweets show">
-                <img src="https://images.pexels.com/photos/808941/pexels-photo-808941.jpeg?auto=compress&cs=tinysrgb&w=300" alt="كيك">
-                <h3>كيكة الشوكولاتة الذائبة</h3>
-                <p class="text-muted">تقدم ساخنة مع آيس كريم الفانيليا</p>
-                <div class="price">35 ريال</div>
-            </div>
-            <!-- صنف حلويات -->
-            <div class="menu-item sweets show">
-                <img src="https://images.pexels.com/photos/1126359/pexels-photo-1126359.jpeg?auto=compress&cs=tinysrgb&w=300" alt="تيراميسو">
-                <h3>تيراميسو إيطالي</h3>
-                <p class="text-muted">بسكويت السافويار المغطس بقهوة موكانا المختصة</p>
-                <div class="price">30 ريال</div>
-            </div>
+        <!-- حاوية الأصناف (سيتم ملؤها بالجافاسكربت) -->
+        <div class="menu-grid" id="menu-grid">
+            <!-- سيتم ضخ الأصناف هنا -->
         </div>
     </section>
 
-    <!-- معرض الصور -->
-    <section id="gallery" class="container">
-        <h2 class="section-title">معرض الصور</h2>
-        <div class="gallery-grid">
-            <div class="gallery-item"><img src="https://images.pexels.com/photos/1307698/pexels-photo-1307698.jpeg?auto=compress&cs=tinysrgb&w=600" alt="معرض 1"></div>
-            <div class="gallery-item"><img src="https://images.pexels.com/photos/262047/pexels-photo-262047.jpeg?auto=compress&cs=tinysrgb&w=600" alt="معرض 2"></div>
-            <div class="gallery-item"><img src="https://images.pexels.com/photos/67468/pexels-photo-67468.jpeg?auto=compress&cs=tinysrgb&w=600" alt="معرض 3"></div>
-            <div class="gallery-item"><img src="https://images.pexels.com/photos/2253643/pexels-photo-2253643.jpeg?auto=compress&cs=tinysrgb&w=600" alt="معرض 4"></div>
-            <div class="gallery-item"><img src="https://images.pexels.com/photos/1581384/pexels-photo-1581384.jpeg?auto=compress&cs=tinysrgb&w=600" alt="معرض 5"></div>
-            <div class="gallery-item"><img src="https://images.pexels.com/photos/827513/pexels-photo-827513.jpeg?auto=compress&cs=tinysrgb&w=600" alt="معرض 6"></div>
+    <!-- النافذة المنبثقة (Modal) لعرض تفاصيل الصنف -->
+    <div id="item-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()" title="إغلاق">&times;</span>
+            <div class="modal-image">
+                <img id="modal-img" src="" alt="صورة الصنف">
+            </div>
+            <div class="modal-details">
+                <h2 id="modal-title">اسم الصنف</h2>
+                <p id="modal-desc">وصف الصنف سيظهر هنا...</p>
+                <div class="price" id="modal-price">0 ريال</div>
+                <!-- زر الطلب المباشر عبر واتساب -->
+                <a href="#" id="modal-order-btn" class="btn-whatsapp" target="_blank">
+                    اطلب الآن عبر واتساب <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
         </div>
-    </section>
-
-    <!-- تواصل معنا -->
-    <section id="contact" class="container">
-        <h2 class="section-title">تواصل معنا</h2>
-        <div class="contact-wrapper">
-            <form id="whatsappForm">
-                <input type="text" id="userName" placeholder="الاسم الكريم" required>
-                <input type="tel" id="userPhone" placeholder="رقم الجوال" required>
-                <textarea id="userMessage" rows="5" placeholder="اكتب رسالتك أو طلب الحجز هنا..." required></textarea>
-                <button type="submit" class="btn" style="width: 100%;">إرسال عبر واتساب <i class="fab fa-whatsapp"></i></button>
-            </form>
-        </div>
-    </section>
-
-    <!-- الفوتر -->
-    <footer>
-        <p>جميع الحقوق محفوظة &copy; 2026 لمطعم وكافيه <span class="gold">موكانا</span></p>
-    </footer>
-
-    <!-- زر الواتساب العائم -->
-    <a href="https://wa.me/966563618351" class="whatsapp-float" target="_blank" rel="noopener noreferrer" title="تواصل معنا على واتساب">
-        <i class="fab fa-whatsapp"></i>
-    </a>
+    </div>
 
     <!-- أكواد الجافاسكربت -->
     <script>
-        // 1. قائمة الموبايل (Mobile Menu Toggle)
-        const mobileMenu = document.getElementById('mobile-menu');
-        const navLinks = document.getElementById('nav-links');
+        // ==========================================
+        // إعدادات الوضع الليلي / النهاري
+        // ==========================================
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = themeToggleBtn.querySelector('i');
 
-        mobileMenu.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
+        themeToggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            
+            // تغيير الأيقونة بناءً على الوضع الحالي
+            if (document.body.classList.contains('light-mode')) {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            } else {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            }
         });
 
-        // إغلاق القائمة عند الضغط على أي رابط في الموبايل
-        document.querySelectorAll('#nav-links li a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-            });
-        });
+        // ==========================================
+        // قاعدة البيانات (100 صنف) - Database Array
+        // ==========================================
+        
+        // روابط صور لتسريع الكود وتوحيد الشكل
+        const imgFood = "https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=500";
+        const imgPizza = "https://images.pexels.com/photos/1146760/pexels-photo-1146760.jpeg?auto=compress&cs=tinysrgb&w=500";
+        const imgPasta = "https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg?auto=compress&cs=tinysrgb&w=500";
+        const imgSalad = "https://images.pexels.com/photos/105451/pexels-photo-105451.jpeg?auto=compress&cs=tinysrgb&w=500";
+        const imgCoffee = "https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=500";
+        const imgJuice = "https://images.pexels.com/photos/158053/fresh-orange-juice-squeezed-refreshing-citrus-158053.jpeg?auto=compress&cs=tinysrgb&w=500";
+        const imgMojito = "https://images.pexels.com/photos/1187766/pexels-photo-1187766.jpeg?auto=compress&cs=tinysrgb&w=500";
+        const imgCake = "https://images.pexels.com/photos/1126359/pexels-photo-1126359.jpeg?auto=compress&cs=tinysrgb&w=500";
+        const imgIceCream = "https://images.pexels.com/photos/1362534/pexels-photo-1362534.jpeg?auto=compress&cs=tinysrgb&w=500";
 
-        // 2. فلترة قائمة الطعام (Menu Filter)
-        function filterMenu(category) {
-            // تفعيل زر الفلتر
-            const buttons = document.querySelectorAll('.tab-btn');
-            buttons.forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+        const menuItems = [
+            // --- المأكولات (30 صنف) ---
+            { id: 1, name: "برجر ترافل أنجوس", category: "food", price: 55, img: imgFood, desc: "شريحة لحم أنجوس فاخرة مع صوص الترافل وجبنة الموزاريلا المذابة، يقدم مع بطاطس مقرمشة." },
+            { id: 2, name: "برجر دجاج كرسبي", category: "food", price: 45, img: imgFood, desc: "صدر دجاج مقرمش مع صوص الرانش والخس الطازج." },
+            { id: 3, name: "برجر لحم كلاسيك", category: "food", price: 40, img: imgFood, desc: "البرجر الكلاسيكي بصوص موكانا السري." },
+            { id: 4, name: "ميني برجر (3 قطع)", category: "food", price: 60, img: imgFood, desc: "تشكيلة من 3 قطع برجر صغيرة بنكهات مختلفة." },
+            { id: 5, name: "برجر ماشروم سويس", category: "food", price: 50, img: imgFood, desc: "لحم بقري مع المشروم الطازج والجبنة السويسرية." },
+            { id: 6, name: "برجر دجاج سبايسي", category: "food", price: 48, img: imgFood, desc: "لمحبي الحار، دجاج مقرمش مع صوص الهالبينو." },
+            { id: 7, name: "بيتزا مارغريتا إيطالية", category: "food", price: 45, img: imgPizza, desc: "عجينة رقيقة مخبوزة على الحطب مع صلصة الطماطم الطازجة والريحان." },
+            { id: 8, name: "بيتزا بيبروني", category: "food", price: 55, img: imgPizza, desc: "بيبروني بقري ممتاز مع جبن الموزاريلا." },
+            { id: 9, name: "بيتزا ترافل وفطر", category: "food", price: 65, img: imgPizza, desc: "بيتزا بيضاء مع زيت الكمأة والفطر البري." },
+            { id: 10, name: "بيتزا دجاج باربيكيو", category: "food", price: 58, img: imgPizza, desc: "قطع الدجاج المشوي مع صوص الباربيكيو والبصل المكرمل." },
+            { id: 11, name: "بيتزا خضار مشوية", category: "food", price: 50, img: imgPizza, desc: "تشكيلة خضار موسمية مشوية بزيت الزيتون." },
+            { id: 12, name: "بيتزا سي فود", category: "food", price: 75, img: imgPizza, desc: "روبيان وكالاماري مع صوص الثوم والليمون." },
+            { id: 13, name: "باستا فيتوتشيني ألفريدو", category: "food", price: 60, img: imgPasta, desc: "مكرونة فيتوتشيني مع صوص الكريمة والدجاج والفطر." },
+            { id: 14, name: "بينّي أرابياتا (حار)", category: "food", price: 50, img: imgPasta, desc: "مكرونة بيني مع صلصة الطماطم الحارة والثوم." },
+            { id: 15, name: "باستا بيستو", category: "food", price: 55, img: imgPasta, desc: "مكرونة بصوص الريحان الطازج والصنوبر." },
+            { id: 16, name: "لازانيا لحم كلاسيكية", category: "food", price: 65, img: imgPasta, desc: "طبقات اللازانيا مع صلصة البولونيز والجبن." },
+            { id: 17, name: "سباغيتي بولونيز", category: "food", price: 55, img: imgPasta, desc: "سباغيتي مع اللحم المفروم بصلصة الطماطم الغنية." },
+            { id: 18, name: "رافيولي بالسبانخ والجبن", category: "food", price: 62, img: imgPasta, desc: "مكرونة محشوة بالريكوتا والسبانخ بصوص الزبدة والمرمية." },
+            { id: 19, name: "سلطة سيزر بالدجاج", category: "food", price: 45, img: imgSalad, desc: "خس طازج، دجاج مشوي، بارميزان، وخبز محمص." },
+            { id: 20, name: "سلطة الكينوا والرمان", category: "food", price: 48, img: imgSalad, desc: "كينوا عضوية مع حبات الرمان وجبن الفيتا بصوص الليمون." },
+            { id: 21, name: "سلطة جرجير بالفراولة", category: "food", price: 42, img: imgSalad, desc: "جرجير محلي مع الفراولة والجوز البلدي." },
+            { id: 22, name: "سلطة يونانية", category: "food", price: 40, img: imgSalad, desc: "طماطم، خيار، زيتون كالاماتا، وجبن فيتا بكر." },
+            { id: 23, name: "ديناميت شريمب", category: "food", price: 58, img: imgFood, desc: "روبيان مقرمش مغطى بصوص الديناميت الحار واللذيذ." },
+            { id: 24, name: "أصابع الموزاريلا المقرمشة", category: "food", price: 35, img: imgFood, desc: "تقدم مع صوص المارينارا." },
+            { id: 25, name: "بطاطس ترافل مع بارميزان", category: "food", price: 38, img: imgFood, desc: "بطاطس مقلية بزيت الكمأة وجبن البارميزان." },
+            { id: 26, name: "أجنحة دجاج بافلو", category: "food", price: 45, img: imgFood, desc: "أجنحة دجاج مقلية بصوص البافلو الحار." },
+            { id: 27, name: "ساندوتش ستيك فيلادلفيا", category: "food", price: 65, img: imgFood, desc: "شرائح لحم رفيعة مع بصل مكرمل وجبن ذائب." },
+            { id: 28, name: "كلوب ساندوتش موكانا", category: "food", price: 50, img: imgFood, desc: "ثلاث طبقات من الدجاج، البيض، الديك الرومي والخس." },
+            { id: 29, name: "راب دجاج فاهيتا", category: "food", price: 45, img: imgFood, desc: "دجاج متبل مع فلفل ألوان وبصل بخبز التورتيلا." },
+            { id: 30, name: "بطاطس ودجز بالجبنة", category: "food", price: 30, img: imgFood, desc: "بطاطس ودجز مشوية ومغطاة بصوص الجبن الساخن." },
 
-            // إظهار وإخفاء الأصناف
-            const items = document.querySelectorAll('.menu-item');
+            // --- المشروبات (40 صنف) ---
+            { id: 31, name: "إسبريسو سينجل", category: "drinks", price: 15, img: imgCoffee, desc: "جرعة مركزة من القهوة المختصة البرازيلية." },
+            { id: 32, name: "إسبريسو دبل", category: "drinks", price: 20, img: imgCoffee, desc: "جرعتين من القهوة المختصة لتركيز أعلى." },
+            { id: 33, name: "أمريكانو", category: "drinks", price: 18, img: imgCoffee, desc: "قهوة سوداء كلاسيكية محضرة بالماء الساخن والإسبريسو." },
+            { id: 34, name: "كابتشينو", category: "drinks", price: 22, img: imgCoffee, desc: "إسبريسو مع حليب مبخر ورغوة كثيفة." },
+            { id: 35, name: "لاتيه كلاسيك", category: "drinks", price: 22, img: imgCoffee, desc: "إسبريسو مع حليب مبخر ناعم." },
+            { id: 36, name: "فلات وايت", category: "drinks", price: 20, img: imgCoffee, desc: "قهوة ناعمة بحليب مبخر بدون رغوة كثيفة." },
+            { id: 37, name: "موكا حارة", category: "drinks", price: 25, img: imgCoffee, desc: "مزيج من الإسبريسو، الشوكولاتة الغنية، والحليب." },
+            { id: 38, name: "سبانش لاتيه حار", category: "drinks", price: 26, img: imgCoffee, desc: "قهوة بحليب محلى ومكثف لمذاق حلو ومميز." },
+            { id: 39, name: "كراميل ميكياتو", category: "drinks", price: 25, img: imgCoffee, desc: "إسبريسو مع فانيليا، حليب، وصوص الكراميل." },
+            { id: 40, name: "قهوة تركية", category: "drinks", price: 18, img: imgCoffee, desc: "قهوة تركية أصلية تحضر على الرمل." },
+            { id: 41, name: "قهوة فرنسية بالبندق", category: "drinks", price: 20, img: imgCoffee, desc: "قهوة ناعمة بالحليب ونكهة البندق الطبيعي." },
+            { id: 42, name: "V60 قهوة مقطرة", category: "drinks", price: 28, img: imgCoffee, desc: "قهوة مختصة مقطرة يدوياً." },
+            { id: 43, name: "كيميكس", category: "drinks", price: 30, img: imgCoffee, desc: "تحضير يدوي للقهوة لصفاء ونقاوة عالية في الطعم." },
+            { id: 44, name: "أداة إيروبرس", category: "drinks", price: 25, img: imgCoffee, desc: "قهوة بضغط الهواء لاستخلاص عميق." },
+            { id: 45, name: "شاي إنجليزي أحمر", category: "drinks", price: 15, img: imgCoffee, desc: "شاي أسود كلاسيكي يقدم مع أوراق النعناع." },
+            { id: 46, name: "شاي أخضر ياسمين", category: "drinks", price: 18, img: imgCoffee, desc: "شاي أخضر صيني طبيعي." },
+            { id: 47, name: "ماتشا لاتيه حار", category: "drinks", price: 28, img: imgCoffee, desc: "شاي الماتشا الياباني العضوي مع حليب مبخر." },
+            { id: 48, name: "هوت تشوكليت", category: "drinks", price: 25, img: imgCoffee, desc: "شوكولاتة بلجيكية ساخنة مع المارشميلو." },
+            { id: 49, name: "آيس لاتيه", category: "drinks", price: 22, img: imgCoffee, desc: "قهوة باردة منعشة مع الإسبريسو والحليب." },
+            { id: 50, name: "آيس سبانش لاتيه", category: "drinks", price: 26, img: imgCoffee, desc: "المشروب الأكثر مبيعاً، قهوة باردة وحلوة." },
+            { id: 51, name: "آيس كراميل ميكياتو", category: "drinks", price: 25, img: imgCoffee, desc: "قهوة باردة بطبقات الكراميل والفانيليا." },
+            { id: 52, name: "آيس موكا", category: "drinks", price: 25, img: imgCoffee, desc: "قهوة وشوكولاتة مثلجة ومزينة بالكريمة." },
+            { id: 53, name: "كولد برو", category: "drinks", price: 30, img: imgCoffee, desc: "قهوة مختصة منقوعة بالماء البارد لمدة 18 ساعة." },
+            { id: 54, name: "آيس V60", category: "drinks", price: 28, img: imgCoffee, desc: "قهوة مقطرة فوق الثلج لإبراز الإيحاءات الفاكهية." },
+            { id: 55, name: "موهيتو فراولة", category: "drinks", price: 25, img: imgMojito, desc: "موهيتو منعش بالفراولة الطازجة والليمون والنعناع." },
+            { id: 56, name: "موهيتو توت أسود", category: "drinks", price: 25, img: imgMojito, desc: "مزيج التوت البري مع السفن أب والثلج المجروش." },
+            { id: 57, name: "موهيتو باشن فروت", category: "drinks", price: 28, img: imgMojito, desc: "فاكهة الحب الاستوائية المنعشة." },
+            { id: 58, name: "موهيتو مكس بيري", category: "drinks", price: 26, img: imgMojito, desc: "تشكيلة من التوت الأحمر والأسود." },
+            { id: 59, name: "موهيتو كلاسيك ليمون نعناع", category: "drinks", price: 22, img: imgMojito, desc: "الوصفة الكوبية الأصلية بدون نكهات مضافة." },
+            { id: 60, name: "موهيتو خوخ", category: "drinks", price: 25, img: imgMojito, desc: "موهيتو بنكهة الخوخ الصيفي." },
+            { id: 61, name: "عصير برتقال طازج", category: "drinks", price: 20, img: imgJuice, desc: "برتقال معصور طازجاً بدون إضافة سكر." },
+            { id: 62, name: "عصير ليمون بالنعناع", category: "drinks", price: 20, img: imgJuice, desc: "عصير الليمون المنعش الممزوج بالنعناع الطازج والخلاط." },
+            { id: 63, name: "عصير بطيخ", category: "drinks", price: 22, img: imgJuice, desc: "عصير بطيخ أحمر مثلج طبيعي." },
+            { id: 64, name: "عصير مانجو فريش", category: "drinks", price: 22, img: imgJuice, desc: "مانجو ألفونسو ثقيل وغني." },
+            { id: 65, name: "عصير أناناس", category: "drinks", price: 22, img: imgJuice, desc: "عصير أناناس استوائي." },
+            { id: 66, name: "ميلك شيك شوكولاتة", category: "drinks", price: 28, img: imgIceCream, desc: "مخفوق الحليب مع آيس كريم الشوكولاتة البلجيكية." },
+            { id: 67, name: "ميلك شيك فانيليا", category: "drinks", price: 28, img: imgIceCream, desc: "كلاسيك فانيليا ميلك شيك." },
+            { id: 68, name: "ميلك شيك فراولة", category: "drinks", price: 28, img: imgIceCream, desc: "مصنوع من الفراولة الطازجة والآيس كريم." },
+            { id: 69, name: "ميلك شيك لوتس", category: "drinks", price: 30, img: imgIceCream, desc: "مزيج رائع من زبدة اللوتس والبسكويت." },
+            { id: 70, name: "سموثي فواكه استوائية", category: "drinks", price: 26, img: imgJuice, desc: "مزيج مثلج من المانجو والأناناس والباشن فروت." },
+
+            // --- الحلويات (30 صنف) ---
+            { id: 71, name: "سان سباستيان تشيز كيك", category: "sweets", price: 38, img: imgCake, desc: "الكيكة الإسبانية المحروقة، تقدم مع صوص الشوكولاتة الساخن." },
+            { id: 72, name: "تشيز كيك نيويورك", category: "sweets", price: 35, img: imgCake, desc: "تشيز كيك مخبوز كلاسيكي مع صوص التوت البري." },
+            { id: 73, name: "تشيز كيك اللوتس", category: "sweets", price: 35, img: imgCake, desc: "مغطى بطبقة كثيفة من زبدة وبسكويت اللوتس." },
+            { id: 74, name: "تشيز كيك البقلاوة", category: "sweets", price: 40, img: imgCake, desc: "ابتكار موكانا الخاص، طبقات رقائق البقلاوة والفستق." },
+            { id: 75, name: "تيراميسو إيطالي أوريجينال", category: "sweets", price: 35, img: imgCake, desc: "بسكويت السافويار المغطس بقهوة الإسبريسو وجبن الماسكربوني." },
+            { id: 76, name: "كيكة الشوكولاتة الذائبة (فوندان)", category: "sweets", price: 42, img: imgCake, desc: "تقدم ساخنة مع كرة من آيس كريم الفانيليا وتذوب عند القطع." },
+            { id: 77, name: "كيكة العسل الروسية", category: "sweets", price: 38, img: imgCake, desc: "طبقات رقيقة من بسكويت العسل محشوة بكريمة خفيفة." },
+            { id: 78, name: "كيكة الزعفران", category: "sweets", price: 38, img: imgCake, desc: "كيكة إسفنجية غارقة بحليب الزعفران الفاخر." },
+            { id: 79, name: "كيكة التمر مع الكراميل", category: "sweets", price: 36, img: imgCake, desc: "تقدم دافئة مع صوص التوفي والآيس كريم." },
+            { id: 80, name: "كريب نوتيلا كلاسيك", category: "sweets", price: 30, img: imgCake, desc: "عجينة الكريب الرقيقة محشوة بشوكولاتة نوتيلا الغنية." },
+            { id: 81, name: "كريب فواكه مشكلة", category: "sweets", price: 35, img: imgCake, desc: "كريب مع قطع الفراولة والموز والكيوي." },
+            { id: 82, name: "كريب فيتوتشيني", category: "sweets", price: 40, img: imgCake, desc: "كريب مقطع على شكل باستا مع صوص الشوكولاتة البيضاء والداكنة." },
+            { id: 83, name: "وافل بلجيكي أصلي", category: "sweets", price: 32, img: imgCake, desc: "وافل مقرمش يقدم مع شراب القيقب (المابل سيرب) والزبدة." },
+            { id: 84, name: "وافل شوكولاتة بلجيكية", category: "sweets", price: 38, img: imgCake, desc: "مغطى بالكامل بثلاثة أنواع من الشوكولاتة (بيضاء، حليب، داكنة)." },
+            { id: 85, name: "وافل لوتس", category: "sweets", price: 36, img: imgCake, desc: "وافل هش مغطى بزبدة اللوتس المذابة." },
+            { id: 86, name: "بان كيك كلاسيك", category: "sweets", price: 30, img: imgCake, desc: "ثلاث طبقات من البان كيك القطني مع المابل سيرب." },
+            { id: 87, name: "ميني بان كيك", category: "sweets", price: 35, img: imgCake, desc: "10 قطع صغيرة مغطاة بالنوتيلا والفستق الحلبي." },
+            { id: 88, name: "براونيز بالجوز", category: "sweets", price: 28, img: imgCake, desc: "قطعة براونيز غنية بالشوكولاتة والجوز الأمريكي." },
+            { id: 89, name: "براونيز سيزلينج", category: "sweets", price: 45, img: imgCake, desc: "براونيز يقدم في مقلاة ساخنة جداً مع آيس كريم وصوص شوكولاتة يسكب أمامك." },
+            { id: 90, name: "أم علي بالمكسرات", category: "sweets", price: 30, img: imgCake, desc: "الحلوى الشرقية الشهيرة بالرقائق والحليب والمكسرات." },
+            { id: 91, name: "كريم بروليه فرنسي", category: "sweets", price: 35, img: imgCake, desc: "كريمة الفانيليا الغنية المغطاة بطبقة من السكر المكرمل المقرمش." },
+            { id: 92, name: "تارت الفواكه", category: "sweets", price: 25, img: imgCake, desc: "عجينة التارت الهشة محشوة بكاسترد الفانيليا ومزينة بالفواكه الطازجة." },
+            { id: 93, name: "إكلير شوكولاتة", category: "sweets", price: 20, img: imgCake, desc: "إكلير فرنسي محشو بكريمة الشوكولاتة الكثيفة." },
+            { id: 94, name: "ماكارون فرنسي (3 قطع)", category: "sweets", price: 25, img: imgCake, desc: "تشكيلة بنكهات الفستق، التوت، والفانيليا." },
+            { id: 95, name: "كوكيز كيندر", category: "sweets", price: 18, img: imgCake, desc: "كوكيز طري مخبوز بالفرن محشو بشوكولاتة كيندر." },
+            { id: 96, name: "آيس كريم فانيليا مدغشقر", category: "sweets", price: 15, img: imgIceCream, desc: "بولة آيس كريم فانيليا طبيعية." },
+            { id: 97, name: "آيس كريم شوكولاتة داكنة", category: "sweets", price: 15, img: imgIceCream, desc: "لعشاق الكاكاو المركز." },
+            { id: 98, name: "آيس كريم فستق حلبي", category: "sweets", price: 20, img: imgIceCream, desc: "آيس كريم إيطالي بنكهة الفستق الطبيعي." },
+            { id: 99, name: "آيس كريم ليمون", category: "sweets", price: 15, img: imgIceCream, desc: "سوربيه الليمون المنعش الخالي من الحليب." },
+            { id: 100, name: "صن داي سبيشال", category: "sweets", price: 35, img: imgIceCream, desc: "كأس كبير يحتوي على 3 نكهات آيس كريم، كريمة مخفوقة، صوص كراميل، وكرز." }
+        ];
+
+        const menuGrid = document.getElementById('menu-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const modal = document.getElementById('item-modal');
+        
+        // رقم الواتساب الموحد للطلبات
+        const WHATSAPP_NUMBER = "966563618351";
+
+        // ==========================================
+        // وظيفة عرض الأصناف (Render Menu)
+        // ==========================================
+        function displayMenuItems(items) {
+            menuGrid.innerHTML = ''; 
             items.forEach(item => {
-                if (category === 'all') {
-                    item.style.display = 'block';
-                    setTimeout(() => item.classList.add('show'), 10);
-                } else {
-                    if (item.classList.contains(category)) {
-                        item.style.display = 'block';
-                        setTimeout(() => item.classList.add('show'), 10);
-                    } else {
-                        item.classList.remove('show');
-                        setTimeout(() => item.style.display = 'none', 300);
-                    }
-                }
+                const card = document.createElement('div');
+                card.className = `menu-card ${item.category}`;
+                card.onclick = () => openModal(item.id);
+                
+                card.innerHTML = `
+                    <img src="${item.img}" alt="${item.name}" class="card-img" loading="lazy">
+                    <div class="card-body">
+                        <h3 class="card-title">${item.name}</h3>
+                        <p style="color:var(--text-gray); font-size:0.9rem;">${item.desc.substring(0, 45)}...</p>
+                        <div class="card-price">${item.price} ريال</div>
+                    </div>
+                `;
+                menuGrid.appendChild(card);
             });
         }
 
-        // 3. إرسال نموذج التواصل إلى واتساب
-        const form = document.getElementById('whatsappForm');
-        form.addEventListener('submit', function(e) {
-            e.preventDefault(); // منع إعادة تحميل الصفحة
-            
-            const name = document.getElementById('userName').value;
-            const phone = document.getElementById('userPhone').value;
-            const message = document.getElementById('userMessage').value;
-            
-            // رقم الواتساب المطلوب
-            const whatsappNumber = "966563618351";
-            
-            // تنسيق الرسالة
-            const whatsappMessage = `مرحباً، أود التواصل معكم.%0A%0A*الاسم:* ${name}%0A*رقم الجوال:* ${phone}%0A*الرسالة:* ${message}`;
-            
-            // فتح رابط الواتساب
-            const whatsappURL = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${whatsappMessage}`;
-            window.open(whatsappURL, '_blank');
+        // ==========================================
+        // وظيفة الفلترة (أكل - شرب - حلويات)
+        // ==========================================
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                
+                const category = e.target.getAttribute('data-filter');
+                if(category === 'all') {
+                    displayMenuItems(menuItems);
+                } else {
+                    const filtered = menuItems.filter(item => item.category === category);
+                    displayMenuItems(filtered);
+                }
+            });
         });
 
-        // 4. تغيير شفافية الهيدر عند النزول لأسفل
-        window.addEventListener('scroll', () => {
-            const header = document.querySelector('header');
-            if (window.scrollY > 50) {
-                header.style.backgroundColor = 'rgba(18, 18, 18, 1)';
-            } else {
-                header.style.backgroundColor = 'rgba(18, 18, 18, 0.95)';
+        // ==========================================
+        // التحكم في النافذة المنبثقة (Modal)
+        // ==========================================
+        function openModal(id) {
+            const item = menuItems.find(i => i.id === id);
+            if(!item) return;
+
+            document.getElementById('modal-img').src = item.img;
+            document.getElementById('modal-title').innerText = item.name;
+            document.getElementById('modal-desc').innerText = item.desc;
+            document.getElementById('modal-price').innerText = `${item.price} ريال`;
+            
+            const msg = `مرحباً مطعم موكانا، أريد طلب: ${item.name} بسعر ${item.price} ريال.`;
+            const whatsappLink = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(msg)}`;
+            document.getElementById('modal-order-btn').href = whatsappLink;
+
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            if (event.target === modal) {
+                closeModal();
             }
+        }
+
+        // ==========================================
+        // تشغيل الكود المبدئي عند تحميل الصفحة
+        // ==========================================
+        displayMenuItems(menuItems);
+
+        // قائمة الموبايل
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+        mobileMenu.addEventListener('click', () => navLinks.classList.toggle('active'));
+        document.querySelectorAll('#nav-links li a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('active'));
         });
+
     </script>
 </body>
 </html>
